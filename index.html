@@ -1,182 +1,273 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PAT Cargo VAD LLC</title>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            color: #333;
-        }
-        nav {
-            background: #000;
-            color: #fff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 30px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        nav .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            margin: 0;
-            padding: 0;
-        }
-        nav ul li {
-            margin: 0 15px;
-        }
-        nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 16px;
-        }
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            padding: 80px 20px;
-            background: #111;
-            color: #fff;
-            min-height: 100vh;
-            animation: fadeIn 2s ease-in-out;
-        }
-        .hero-text {
-            max-width: 500px;
-            padding: 20px;
-            animation: slideInLeft 1.5s ease;
-        }
-        .hero-text h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-        .hero-text p {
-            font-size: 18px;
-            line-height: 1.6;
-        }
-        .hero-img img {
-            max-width: 400px;
-            width: 100%;
-            border-radius: 10px;
-            animation: slideInRight 1.5s ease;
-        }
-        .section {
-            padding: 60px 20px;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 1s ease;
-        }
-        .section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .section h2 {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-        .section p {
-            font-size: 18px;
-            line-height: 1.8;
-            color: #555;
-        }
-        .contact {
-            background: #e9e9e9;
-            padding: 60px 20px;
-        }
-        footer {
-            background: #000;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light">
+  <title>MUSTARDS‑BH LLC — Spices • Blends • Mustards (Napa, CA)</title>
+  <meta name="description" content="Fine spices, custom blends, and mustards from Napa, CA. Wholesale & retail. Email contact@ynela.shop • 539 214 7738.">
+  <link rel="canonical" href="https://www.example.com/" />
+  <meta property="og:title" content="MUSTARDS‑BH LLC — Spices & Blends">
+  <meta property="og:description" content="Saffron to sumac — small‑batch freshness and bold flavor. Napa, California.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://live.staticflickr.com/7199/6863914888_d22cf4cf7a_b.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23f59e0b'/><stop offset='1' stop-color='%23dc2626'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><path d='M22 60c10-16 26-24 56-28-2 10-6 26-22 36-14 10-26 8-34-8z' fill='%23fff7ed' opacity='.9'/></svg>">
+  <style>
+    :root{
+      --ink:#3a1d12;        /* text */
+      --bg:#fff7ed;         /* cream */
+      --paper:#fffaf2;      /* light card */
+      --paprika:#b91c1c;    /* red */
+      --saffron:#f59e0b;    /* orange */
+      --turmeric:#d97706;   /* deep orange */
+      --leaf:#15803d;       /* green */
+      --border:#f1e7da;     /* border */
+      --shadow:0 12px 30px rgba(149, 64, 24, .12);
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, sans-serif; color:var(--ink); background:
+      radial-gradient(900px 500px at -10% -10%, #fff1e6 0%, transparent 60%),
+      radial-gradient(1200px 600px at 110% 10%, #fff0de 0%, transparent 60%),
+      var(--bg);
+      line-height:1.65}
+    h1,h2,h3{font-family:Georgia, Cambria, "Times New Roman", Times, serif}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max);margin:0 auto;padding:24px}
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideInLeft {
-            from { transform: translateX(-50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        @keyframes slideInRight {
-            from { transform: translateX(50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-    </style>
+    /* NAV (parchment vibe) */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,250,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:900;letter-spacing:.3px;color:var(--paprika)}
+    .menu{display:flex;gap:10px}
+    .menu a{padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--paper);transition:transform .18s ease, box-shadow .18s ease}
+    .menu a:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+
+    /* HERO (left aligned, warm) */
+    .hero{position:relative;overflow:hidden}
+    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;min-height:68vh}
+    .hero .copy{padding:24px}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(120deg,var(--saffron),var(--turmeric));color:#4a2a11;font-weight:800;border:1px solid #f5d3a1}
+    .hero h1{font-size:clamp(36px,6vw,64px);margin:12px 0}
+    .subtitle{color:#7a4a2d;max-width:52ch}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800}
+    .btn-primary{background:linear-gradient(120deg,var(--paprika),var(--saffron));color:#fff;box-shadow:var(--shadow)}
+    .btn-ghost{background:var(--paper);border:1px solid var(--border)}
+    .hero .media{border-radius:18px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .hero .media img{width:100%;height:100%;display:block;object-fit:cover;aspect-ratio:4/3}
+
+    /* section heading */
+    section{padding:68px 0}
+    .section-title{font-size:28px;font-weight:900;margin:0 0 8px;background:linear-gradient(120deg,var(--paprika),var(--saffron));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .muted{color:#8b5e3c}
+
+    /* Feature rows */
+    .features{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+    .feature{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+    .knot{width:12px;height:12px;border-radius:50%;background:linear-gradient(120deg,var(--saffron),var(--paprika));display:inline-block;margin-right:10px}
+
+    /* Product grid */
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+    .card{background:var(--paper);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    .card img{width:100%;height:160px;object-fit:cover;display:block}
+    .card .pad{padding:12px}
+
+    /* Gallery */
+    .gallery{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
+    .shot{overflow:hidden;border-radius:14px;background:#fff3e0;border:1px solid var(--border)}
+    .shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block;transform:scale(1.02);transition:transform .45s ease}
+    .shot:hover img{transform:scale(1.06)}
+
+    /* Contact */
+    .contact-grid{display:grid;gap:18px;grid-template-columns:1.1fr .9fr}
+    .list{list-style:none;margin:0;padding:0}
+    .list li{padding:8px 0;border-bottom:1px dashed var(--border)}
+    input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);outline:none;background:#fff}
+    input:focus,textarea:focus,select:focus{border-color:#f5c374;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+    textarea{min-height:120px;resize:vertical}
+    .btn-send{margin-top:10px;padding:12px 16px;border-radius:12px;font-weight:800;background:linear-gradient(120deg,var(--paprika),var(--saffron));color:#fff;border:0;box-shadow:var(--shadow);cursor:pointer}
+    iframe{width:100%;height:360px;border:0;border-radius:14px}
+
+    /* Dividers */
+    .divider{height:24px;background:radial-gradient(40px 12px at 20px 12px, rgba(0,0,0,.08) 0, transparent 60%) repeat-x;opacity:.2}
+
+    footer{padding:28px 0;text-align:center;color:#8b5e3c;border-top:1px solid var(--border)}
+
+    @media (max-width:1080px){
+      .hero-inner{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .features{grid-template-columns:1fr 1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+  </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">PAT Cargo VAD LLC</div>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+<!-- NAV -->
+<div class="nav" role="navigation" aria-label="Primary">
+  <div class="container nav-wrap">
+    <div class="brand">MUSTARDS‑BH LLC</div>
+    <nav class="menu">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </div>
+</div>
 
-    <div class="hero" id="home">
-        <div class="hero-text">
-            <h1>PAT Cargo VAD LLC</h1>
-            <p>Your trusted partner in transportation and warehousing. We provide reliable cargo services and storage solutions to meet your business needs with efficiency and care.</p>
-        </div>
-        <div class="hero-img">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=934&q=80" alt="Cargo Services">
-        </div>
+<!-- HERO -->
+<header class="hero" role="banner">
+  <div class="container hero-inner">
+    <div class="copy">
+      <span class="eyebrow">Spices • Blends • Mustards</span>
+      <h1>Bold flavor from Napa — small‑batch spices & custom blends.</h1>
+      <p class="subtitle">From saffron and sumac to house curry and steak rubs, we craft fresh batches for chefs and home cooks. Wholesale & retail options available.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact">Request a Catalog</a>
+        <a class="btn btn-ghost" href="mailto:contact@ynela.shop">contact@ynela.shop</a>
+        <a class="btn btn-ghost" href="tel:5392147738">539 214 7738</a>
+      </div>
     </div>
-
-    <div class="section" id="about">
-        <h2>About Us</h2>
-        <p>PAT Cargo VAD LLC is a Domestic LLC based in Arizona, offering specialized services in transportation and warehousing. With a focus on reliability and customer satisfaction, we have been serving businesses since 2021.</p>
-        <p><strong>Registered Address:</strong><br>
-        2902 W Sweetwater Ave, Apt 2190, Phoenix, AZ 85029, United States</p>
+    <div class="media">
+      <img loading="lazy" src="https://live.staticflickr.com/7199/6863914888_d22cf4cf7a_b.jpg" alt="Assorted spices in bowls and scoops" />
     </div>
+  </div>
+</header>
 
-    <div class="section contact" id="contact">
-        <h2>Contact Us</h2>
-        <p><strong>Email:</strong> <a href="mailto:contact@patcargovadllc.click">contact@patcargovadllc.click</a></p>
-        <p><strong>Agent Address:</strong><br>
-        2902 W Sweetwater Ave, Apt 2190, Phoenix, AZ 85029, United States</p>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ABOUT / FEATURES -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">What we stand for</h2>
+    <p class="muted">Freshness you can smell. Blends you’ll remember.</p>
+    <div class="features">
+      <div class="feature"><span class="knot"></span><strong>Small‑batch grinding</strong><br>We grind and blend in short runs to keep aroma & oils at their peak.</div>
+      <div class="feature"><span class="knot"></span><strong>Custom blends</strong><br>From house BBQ to shawarma or ras el hanout — we’ll tune a mix for your menu.</div>
+      <div class="feature"><span class="knot"></span><strong>Packaging options</strong><br>Retail jars, food‑service pouches, or bulk by the pound.</div>
     </div>
+  </div>
+</section>
 
-    <footer>
-        &copy; 2025 PAT Cargo VAD LLC. All rights reserved.
-    </footer>
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <h2 class="section-title">A taste of our lineup</h2>
+    <p class="muted">Ask for the full catalog and seasonal arrivals.</p>
+    <div class="grid">
+      <article class="card">
+        <img loading="lazy" src="https://avatars.mds.yandex.net/i?id=59b9030a570af3de53d7962ead3c497192bc0739-9863167-images-thumbs&n=13" alt="Whole spices and peppers" />
+        <div class="pad"><h3>Whole Spices</h3><p>Cardamom • cloves • cumin • star anise • peppercorns.</p></div>
+      </article>
+      <article class="card">
+        <img loading="lazy" src="https://avatars.mds.yandex.net/get-mpic/5233736/img_id9014466494941480938.jpeg/orig" alt="Ground spices in bowls" />
+        <div class="pad"><h3>Ground Staples</h3><p>Turmeric • paprika • cinnamon • coriander • ginger.</p></div>
+      </article>
+      <article class="card">
+        <img loading="lazy" src="https://avatars.mds.yandex.net/i?id=9d92028e7921ad52e9804d4707e401b9fc3fa9b8-12656895-images-thumbs&n=13" alt="Chili flakes and powders" />
+        <div class="pad"><h3>Chiles & Heat</h3><p>Aleppo • ancho • cayenne • gochugaru • crushed red pepper.</p></div>
+      </article>
+      <article class="card">
+        <img loading="lazy" src="https://avatars.mds.yandex.net/i?id=352ded4960b20f6d1aa6cd60c8e55bb1ec00096f-5877910-images-thumbs&n=13" alt="Jar of mustard and seeds" />
+        <div class="pad"><h3>Mustards</h3><p>Classic yellow • dijon‑style • whole grain • custom honey mustard.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <script>
-        // Intersection Observer for fade-in effect
-        const sections = document.querySelectorAll('.section');
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <h2 class="section-title">Gallery</h2>
+    <p class="muted">From market stalls to our Napa workspace.</p>
+    <div class="gallery" style="margin-top:12px">
+      <figure class="shot"><img loading="lazy" src="https://live.staticflickr.com/7199/6863914888_d22cf4cf7a_b.jpg" alt="Spice stall with vibrant colors"></figure>
+      <figure class="shot"><img loading="lazy" src="https://avatars.mds.yandex.net/i?id=59b9030a570af3de53d7962ead3c497192bc0739-9863167-images-thumbs&n=13" alt="Spices and peppers"></figure>
+      <figure class="shot"><img loading="lazy" src="https://avatars.mds.yandex.net/get-mpic/5233736/img_id9014466494941480938.jpeg/orig" alt="Ground spices closeup"></figure>
+      <figure class="shot"><img loading="lazy" src="https://avatars.mds.yandex.net/i?id=9d92028e7921ad52e9804d4707e401b9fc3fa9b8-12656895-images-thumbs&n=13" alt="Chili variety"></figure>
+    </div>
+  </div>
+</section>
 
-        sections.forEach(section => {
-            observer.observe(section);
-        });
-    </script>
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get in touch</h2>
+    <div class="contact-grid" style="margin-top:10px">
+      <div class="feature" style="grid-column:1/-1">
+        <ul class="list">
+          <li><strong>Company:</strong> MUSTARDS‑BH LLC</li>
+          <li><strong>Email:</strong> <a href="mailto:contact@ynela.shop">contact@ynela.shop</a></li>
+          <li><strong>Phone:</strong> <a href="tel:5392147738">539 214 7738</a></li>
+          <li><strong>Address:</strong> 7395 Saint Helena Hwy, Napa, CA 94558‑9726, USA</li>
+          <li><strong>Wholesale:</strong> Ask for bulk pricing, private label & custom blend program.</li>
+        </ul>
+      </div>
+      <div class="feature">
+        <form id="quote" onsubmit="event.preventDefault();
+          const get=(id)=>encodeURIComponent(document.getElementById(id).value||'');
+          const body=`Name: ${get('name')}\nBusiness: ${get('biz')}\nPhone: ${get('phone')}\nItems of interest: ${get('items')}\nOrder size (retail/bulk): ${get('size')}\nNotes: ${get('msg')}`;
+          window.location.href='mailto:contact@ynela.shop?subject=Spice%20Catalog%20%26%20Quote&body='+body;">
+          <input id="name" type="text" placeholder="Your Name" required />
+          <input id="biz" type="text" placeholder="Business (optional)" />
+          <input id="phone" type="tel" placeholder="Phone" />
+          <input id="items" type="text" placeholder="Items (e.g., paprika, curry, mustard)" />
+          <select id="size"><option>Retail</option><option>Food‑service</option><option>Bulk</option></select>
+          <textarea id="msg" placeholder="Packaging, grind size, heat level, delivery notes…"></textarea>
+          <button type="submit" class="btn-send">Request Catalog</button>
+        </form>
+      </div>
+      <div class="feature">
+        <iframe src="https://www.google.com/maps?q=7395+Saint+Helena+Hwy,+Napa,+CA+94558&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map — MUSTARDS‑BH LLC"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
 
+<footer>
+  <div class="container">© <span id="year"></span> MUSTARDS‑BH LLC — All rights reserved.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Accessible skip link
+  (function(){
+    const skip=document.createElement('a');
+    skip.href='#contact'; skip.textContent='Skip to contact';
+    skip.style.cssText='position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:8px;border-radius:8px;z-index:9999';
+    skip.onfocus=()=>{skip.style.left='8px'}; skip.onblur=()=>{skip.style.left='-9999px'}; document.body.prepend(skip);
+  })();
+</script>
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GroceryStore",
+  "name": "MUSTARDS‑BH LLC",
+  "image": [
+    "https://live.staticflickr.com/7199/6863914888_d22cf4cf7a_b.jpg"
+  ],
+  "email": "contact@ynela.shop",
+  "telephone": "5392147738",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "7395 Saint Helena Hwy",
+    "addressLocality": "Napa",
+    "addressRegion": "CA",
+    "postalCode": "94558-9726",
+    "addressCountry": "US"
+  },
+  "url": "https://www.example.com/",
+  "description": "Fine spices, blends, and mustards. Wholesale & retail.",
+  "areaServed": "California"
+}
+</script>
 </body>
 </html>
